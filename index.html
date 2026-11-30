@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공연 끝, 언제 나갈까 | 올림픽공원 공연 후 출차 안내 (시제품)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202c;--muted:#5b6675;--line:#e1e5eb;--brand:#0b3d91;--accent:#f08c00;--ok:#2b8a3e;--warn:#e8590c;--bad:#c92a2a;--base:#98a2b3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.55}
+header{background:var(--brand);color:#fff;padding:18px 16px 14px}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+header h1{margin:0;font-size:22px;letter-spacing:-.3px}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+.lang{display:flex;gap:4px}
+.lang button{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--brand)}
+.wrap{max-width:960px;margin:0 auto}
+main{padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+select{min-width:0;flex:1 1 260px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#eef2f8;color:var(--brand);margin-right:4px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.tl div{border-radius:10px;padding:10px;background:#f3f5f8;text-align:center}
+.tl b{display:block;font-size:20px;margin-top:2px}
+.tl .peak{background:#fff1f0;color:var(--bad)}
+.tl .go{background:#ebfbee;color:var(--ok)}
+.tl small{font-size:12px;color:var(--muted)}
+.tl .peak small,.tl .go small{color:inherit;opacity:.85}
+.advice{margin-top:12px;display:grid;gap:8px}
+.advice div{border-left:4px solid var(--line);padding:6px 10px;background:#fafbfc;border-radius:0 8px 8px 0;font-size:14px}
+.advice .a1{border-color:var(--bad)}.advice .a2{border-color:var(--ok)}.advice .a3{border-color:var(--brand)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+th{color:var(--muted);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.st div{background:#f3f5f8;border-radius:10px;padding:10px;font-size:13px}
+.st b{font-size:15px}
+footer{font-size:12px;color:var(--muted);padding:8px 16px 30px}
+footer a{color:var(--muted)}
+@media (max-width:560px){.tl{grid-template-columns:repeat(2,1fr)}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1 data-i="title"></h1><p data-i="subtitle"></p></div>
+  <div class="lang"><button id="ko" class="on">한국어</button><button id="en">English</button></div>
+</div></header>
+<main class="wrap">
+
+<section class="card">
+  <h2 data-i="s1"></h2>
+  <div class="row"><select id="show"></select></div>
+  <div id="pick"></div>
+  <div class="tl" id="tl"></div>
+  <div class="advice" id="advice"></div>
+  <div class="note" id="method"></div>
+</section>
+
+<section class="card">
+  <h2 data-i="s2"></h2>
+  <div class="note" style="margin:0 0 6px" data-i="s2d"></div>
+  <svg id="curve" viewBox="0 0 640 230" role="img"></svg>
+  <div class="legend"><span><i style="background:var(--accent)"></i><span data-i="lgAvg"></span></span><span><i style="background:#f6c48f;height:10px;opacity:.6"></i><span data-i="lgRange"></span></span></div>
+</section>
+
+<section class="card">
+  <h2 data-i="s3"></h2>
+  <div class="row"><select id="past"></select></div>
+  <svg id="night" viewBox="0 0 640 230" role="img"></svg>
+  <div class="legend"><span><i style="background:var(--brand)"></i><span data-i="lgNight"></span></span><span><i style="background:var(--base)"></i><span data-i="lgBase"></span></span></div>
+  <table id="pastTable" style="margin-top:10px"></table>
+</section>
+
+<section class="card">
+  <h2 data-i="s4"></h2>
+  <div class="st" id="transit"></div>
+  <div class="note" id="transitNote"></div>
+</section>
+
+<section class="card">
+  <h2 data-i="s5"></h2>
+  <table id="src"></table>
+</section>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+const DATA = {"slot_minutes": 10, "axis_start": "17:00", "nights": [{"date": "2024-07-06", "dow": "토", "events": [{"venue": "올림픽홀", "title": "10CM 1st Fan Concert 〈10CM YOU〉", "start": "19:00", "dur": 100}, {"venue": "티켓링크 라이브 아레나", "title": "CHA EUN-WOO 2024 Just One 10 Minute ［Mystery Elevator］ Encore in Seoul", "start": "18:00", "dur": 90}], "main": {"venue": "티켓링크 라이브 아레나", "title": "CHA EUN-WOO 2024 Just One 10 Minute ［Mystery Elevator］ Encore in Seoul", "start": "18:00", "dur": 90}, "sched_end": "19:30", "surge_start": "20:20", "peak": "20:30", "surge_end": "20:40", "peak_count": 129, "base_at_peak": 53.3, "surge_minutes": 20, "surge_extra_cars": 95, "series": [105, 117, 99, 80, 112, 115, 97, 73, 61, 41, 47, 38, 30, 37, 32, 36, 34, 25, 37, 21, 86, 129, 67, 49, 29, 55, 51, 28, 24, 84, 141, 78, 25, 12, 19, 40, 5, 1, 4, 2, 5, 3], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}, {"date": "2024-07-07", "dow": "일", "events": [{"venue": "올림픽홀", "title": "10CM 1st Fan Concert 〈10CM YOU〉", "start": "18:00", "dur": 100}], "main": {"venue": "올림픽홀", "title": "10CM 1st Fan Concert 〈10CM YOU〉", "start": "18:00", "dur": 100}, "sched_end": "19:40", "surge_start": "21:40", "peak": "21:40", "surge_end": "21:50", "peak_count": 74, "base_at_peak": 49, "surge_minutes": 10, "surge_extra_cars": 25, "series": [84, 124, 118, 78, 80, 79, 85, 65, 39, 42, 33, 28, 26, 14, 18, 10, 20, 19, 11, 13, 19, 14, 15, 37, 90, 125, 41, 14, 74, 30, 12, 11, 3, 6, 4, 2, 7, 3, 1, 3, 6, 3], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}, {"date": "2024-07-12", "dow": "금", "events": [{"venue": "KSPO DOME", "title": "THE BOYZ WORLD TOUR : ZENERATION Ⅱ", "start": "19:00", "dur": null}], "main": {"venue": "KSPO DOME", "title": "THE BOYZ WORLD TOUR : ZENERATION Ⅱ", "start": "19:00", "dur": null}, "sched_end": null, "surge_start": "22:30", "peak": "22:40", "surge_end": "23:20", "peak_count": 141, "base_at_peak": 10.3, "surge_minutes": 50, "surge_extra_cars": 444, "series": [102, 124, 115, 105, 92, 127, 131, 140, 110, 126, 112, 96, 65, 88, 69, 54, 53, 63, 76, 103, 64, 46, 35, 74, 90, 113, 82, 118, 97, 73, 93, 87, 82, 119, 141, 135, 56, 41, 14, 6, 5, 13], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}, {"date": "2024-07-13", "dow": "토", "events": [{"venue": "KSPO DOME", "title": "THE BOYZ WORLD TOUR : ZENERATION Ⅱ", "start": "17:00", "dur": null}, {"venue": "올림픽홀", "title": "DPR SEOUL CONCERT 2024 ［The Dream Reborn Tour］", "start": "18:00", "dur": 180}], "main": {"venue": "KSPO DOME", "title": "THE BOYZ WORLD TOUR : ZENERATION Ⅱ", "start": "17:00", "dur": null}, "sched_end": null, "surge_start": "20:20", "peak": "20:30", "surge_end": "21:00", "peak_count": 195, "base_at_peak": 53.3, "surge_minutes": 40, "surge_extra_cars": 426, "series": [81, 154, 87, 75, 101, 103, 108, 92, 71, 56, 39, 51, 40, 31, 45, 49, 37, 58, 53, 54, 129, 195, 180, 155, 109, 83, 87, 76, 65, 51, 38, 43, 31, 13, 11, 10, 10, 5, 7, 5, 3, 1], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}, {"date": "2024-07-14", "dow": "일", "events": [{"venue": "KSPO DOME", "title": "THE BOYZ WORLD TOUR : ZENERATION Ⅱ", "start": "16:00", "dur": null}, {"venue": "올림픽홀", "title": "DPR SEOUL CONCERT 2024 ［The Dream Reborn Tour］", "start": "16:00", "dur": 180}], "main": {"venue": "KSPO DOME", "title": "THE BOYZ WORLD TOUR : ZENERATION Ⅱ", "start": "16:00", "dur": null}, "sched_end": null, "surge_start": "20:00", "peak": "20:00", "surge_end": "20:30", "peak_count": 206, "base_at_peak": 69.2, "surge_minutes": 30, "surge_extra_cars": 280, "series": [60, 47, 57, 43, 68, 42, 34, 39, 36, 41, 57, 152, 128, 78, 46, 52, 49, 63, 206, 173, 126, 87, 91, 51, 53, 48, 40, 67, 49, 28, 26, 26, 18, 14, 3, 15, 12, 6, 3, 4, 2, 4], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}, {"date": "2024-07-20", "dow": "토", "events": [{"venue": "올림픽홀", "title": "2024 Whee In 1ST WORLD TOUR : WHEE IN THE MOOD [BEYOND] ENCORE", "start": "18:00", "dur": 120}, {"venue": "KSPO DOME", "title": "SG워너비 콘서트 : 우리의 노래 2024 앙코르", "start": "18:00", "dur": 150}], "main": {"venue": "KSPO DOME", "title": "SG워너비 콘서트 : 우리의 노래 2024 앙코르", "start": "18:00", "dur": 150}, "sched_end": "20:30", "surge_start": "21:10", "peak": "21:20", "surge_end": "22:00", "peak_count": 268, "base_at_peak": 73.5, "surge_minutes": 50, "surge_extra_cars": 729, "series": [169, 148, 138, 135, 139, 126, 119, 72, 89, 81, 135, 84, 68, 42, 26, 38, 29, 24, 31, 34, 40, 60, 138, 107, 115, 205, 268, 253, 218, 129, 67, 55, 35, 38, 26, 21, 11, 15, 19, 16, 11, 2], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}, {"date": "2024-07-21", "dow": "일", "events": [{"venue": "올림픽홀", "title": "2024 Whee In 1ST WORLD TOUR : WHEE IN THE MOOD [BEYOND] ENCORE", "start": "16:00", "dur": 120}, {"venue": "KSPO DOME", "title": "SG워너비 콘서트 : 우리의 노래 2024 앙코르", "start": "17:00", "dur": 150}], "main": {"venue": "KSPO DOME", "title": "SG워너비 콘서트 : 우리의 노래 2024 앙코르", "start": "17:00", "dur": 150}, "sched_end": "19:30", "surge_start": "20:10", "peak": "20:30", "surge_end": "20:50", "peak_count": 262, "base_at_peak": 53.3, "surge_minutes": 40, "surge_extra_cars": 650, "series": [106, 92, 74, 77, 71, 78, 58, 77, 55, 70, 169, 157, 87, 78, 75, 88, 108, 92, 59, 164, 251, 262, 231, 93, 70, 83, 42, 41, 76, 104, 61, 64, 48, 32, 27, 23, 24, 12, 21, 18, 38, 25], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}, {"date": "2024-07-27", "dow": "토", "events": [{"venue": "KSPO DOME", "title": "2024 BAEKHYUN ASIA TOUR ‘Lonsdaleite［dot］’", "start": "18:00", "dur": 120}], "main": {"venue": "KSPO DOME", "title": "2024 BAEKHYUN ASIA TOUR ‘Lonsdaleite［dot］’", "start": "18:00", "dur": 120}, "sched_end": "20:00", "surge_start": "20:30", "peak": "20:40", "surge_end": "21:00", "peak_count": 177, "base_at_peak": 49.1, "surge_minutes": 30, "surge_extra_cars": 278, "series": [117, 116, 93, 89, 142, 98, 86, 77, 37, 57, 110, 73, 38, 34, 36, 23, 25, 24, 31, 40, 34, 139, 177, 129, 93, 79, 70, 72, 51, 41, 25, 16, 8, 13, 7, 7, 7, 5, 4, 7, 4, 4], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}, {"date": "2024-07-28", "dow": "일", "events": [{"venue": "KSPO DOME", "title": "2024 BAEKHYUN ASIA TOUR ‘Lonsdaleite［dot］’", "start": "16:00", "dur": 120}], "main": {"venue": "KSPO DOME", "title": "2024 BAEKHYUN ASIA TOUR ‘Lonsdaleite［dot］’", "start": "16:00", "dur": 120}, "sched_end": "18:00", "surge_start": "19:10", "peak": "19:10", "surge_end": "20:10", "peak_count": 180, "base_at_peak": 77.5, "surge_minutes": 60, "surge_extra_cars": 456, "series": [85, 93, 76, 55, 75, 53, 100, 73, 54, 72, 105, 71, 75, 180, 162, 170, 107, 100, 105, 88, 68, 53, 37, 88, 62, 28, 22, 20, 30, 17, 16, 13, 11, 12, 4, 5, 2, 4, 5, 3, 3, 6], "base": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4]}], "base_weekday": [84.4, 93.5, 83.5, 72.5, 65.8, 69.2, 82.5, 101, 84.4, 72.1, 61.6, 63.1, 65.0, 77.5, 67.1, 51.7, 48.9, 54.0, 69.2, 89.2, 66.6, 53.3, 49.1, 64.4, 82.2, 111.1, 73.5, 51.1, 49, 59.5, 85, 86.7, 52.9, 17, 10.3, 8.6, 6.8, 5.1, 3.6, 3.7, 2.6, 3.4], "base_weekend": null, "dome_curve": [{"offset_min": -30, "mean": 83.6, "max": 138, "min": 31, "n": 7}, {"offset_min": -20, "mean": 71.3, "max": 107, "min": 40, "n": 7}, {"offset_min": -10, "mean": 68.9, "max": 115, "min": 34, "n": 7}, {"offset_min": 0, "mean": 163.1, "max": 206, "min": 119, "n": 7}, {"offset_min": 10, "mean": 195.3, "max": 268, "min": 141, "n": 7}, {"offset_min": 20, "mean": 179.3, "max": 262, "min": 126, "n": 7}, {"offset_min": 30, "mean": 135.3, "max": 231, "min": 56, "n": 7}, {"offset_min": 40, "mean": 91.7, "max": 129, "min": 41, "n": 7}, {"offset_min": 50, "mean": 65.7, "max": 105, "min": 14, "n": 7}, {"offset_min": 60, "mean": 63.4, "max": 88, "min": 6, "n": 7}, {"offset_min": 70, "mean": 46.4, "max": 76, "min": 5, "n": 7}, {"offset_min": 80, "mean": 41.6, "max": 65, "min": 13, "n": 7}, {"offset_min": 90, "mean": 47, "max": 76, "min": 25, "n": 6}, {"offset_min": 100, "mean": 52.7, "max": 104, "min": 16, "n": 6}, {"offset_min": 110, "mean": 35.5, "max": 62, "min": 8, "n": 6}, {"offset_min": 120, "mean": 29.5, "max": 64, "min": 13, "n": 6}], "summary": {"records": 215528, "period": "2024-07-01 ~ 2024-07-31", "daily_entries_mean": 6953, "weekday_base_days": ["2024-07-01", "2024-07-02", "2024-07-03", "2024-07-04", "2024-07-05", "2024-07-08", "2024-07-09", "2024-07-10", "2024-07-11", "2024-07-15", "2024-07-16", "2024-07-17", "2024-07-18", "2024-07-19", "2024-07-22", "2024-07-23", "2024-07-24", "2024-07-25", "2024-07-26", "2024-07-29", "2024-07-30", "2024-07-31"], "weekend_base_days": [], "weekday_base_max_slot": 111.1, "weekday_base_max_at": "21:10", "dome_nights": 7, "dome_peak_mean": 204.1, "dome_peak_range": [141, 268], "dome_surge_minutes_mean": 43, "dome_surge_minutes_range": [30, 60], "dome_extra_cars_mean": 466}};
+const UPCOMING = [{"date": "2026-12-04", "venue": "KSPO DOME", "title": "[서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]", "start": "19:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-05", "venue": "KSPO DOME", "title": "[서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]", "start": "16:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-05", "venue": "올림픽홀", "title": "2026 비 (RAIN) CONCERT [THE SMOKE]", "start": "18:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-06", "venue": "KSPO DOME", "title": "[서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]", "start": "16:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-06", "venue": "올림픽홀", "title": "2026 비 (RAIN) CONCERT [THE SMOKE]", "start": "17:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-11", "venue": "올림픽홀", "title": "2026 박지현 팬콘서트 〈멤버쉽 시즌2：2026 박지현 어워즈〉", "start": "19:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-12", "venue": "KSPO DOME", "title": "2026 DAVICHI CONCERT 〈IN OUR SCENES〉", "start": "18:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-12", "venue": "올림픽홀", "title": "2026 박지현 팬콘서트 〈멤버쉽 시즌2：2026 박지현 어워즈〉", "start": "17:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-13", "venue": "KSPO DOME", "title": "2026 DAVICHI CONCERT 〈IN OUR SCENES〉", "start": "17:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-13", "venue": "올림픽홀", "title": "2026 박지현 팬콘서트 〈멤버쉽 시즌2：2026 박지현 어워즈〉", "start": "16:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-18", "venue": "KSPO DOME", "title": "2026 DAY6 Special Concert ‘The Present’", "start": "19:00", "dur": null, "dur_note": "공연시간 미기재"}, {"date": "2026-12-18", "venue": "티켓링크 라이브 아레나", "title": "2026 XIA Musical Concert with Orchestra Vol.9", "start": "19:30", "dur": null, "dur_note": "공연시간 미기재"}, {"date": "2026-12-18", "venue": "올림픽홀", "title": "자우림 단독 콘서트 ［ MIDNIGHT EXPRESS 2026-2027 ］ - 서울", "start": "20:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-19", "venue": "KSPO DOME", "title": "2026 DAY6 Special Concert ‘The Present’", "start": "18:00", "dur": null, "dur_note": "공연시간 미기재"}, {"date": "2026-12-19", "venue": "티켓링크 라이브 아레나", "title": "2026 XIA Musical Concert with Orchestra Vol.9", "start": "18:00", "dur": null, "dur_note": "공연시간 미기재"}, {"date": "2026-12-19", "venue": "올림픽홀", "title": "자우림 단독 콘서트 ［ MIDNIGHT EXPRESS 2026-2027 ］ - 서울", "start": "18:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-20", "venue": "KSPO DOME", "title": "2026 DAY6 Special Concert ‘The Present’", "start": "17:00", "dur": null, "dur_note": "공연시간 미기재"}, {"date": "2026-12-20", "venue": "올림픽홀", "title": "자우림 단독 콘서트 ［ MIDNIGHT EXPRESS 2026-2027 ］ - 서울", "start": "17:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-24", "venue": "KSPO DOME", "title": "2026 THE BOYZ CONCERT : ZENERATION III", "start": "19:30", "dur": 120, "dur_note": ""}, {"date": "2026-12-24", "venue": "올림픽홀", "title": "2026 박진영 콘서트 〈WET〉", "start": "20:00", "dur": null, "dur_note": "공연시간 미기재"}, {"date": "2026-12-25", "venue": "KSPO DOME", "title": "2026 THE BOYZ CONCERT : ZENERATION III", "start": "18:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-25", "venue": "티켓링크 라이브 아레나", "title": "2026 CRUSH CONCERT [CRUSH H♥UR]", "start": "18:30", "dur": 120, "dur_note": ""}, {"date": "2026-12-25", "venue": "올림픽홀", "title": "2026 박진영 콘서트 〈WET〉", "start": "17:00", "dur": null, "dur_note": "공연시간 미기재"}, {"date": "2026-12-26", "venue": "KSPO DOME", "title": "2026 THE BOYZ CONCERT : ZENERATION III", "start": "17:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-26", "venue": "티켓링크 라이브 아레나", "title": "2026 CRUSH CONCERT [CRUSH H♥UR]", "start": "18:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-26", "venue": "올림픽홀", "title": "2026 박진영 콘서트 〈WET〉", "start": "18:00", "dur": null, "dur_note": "공연시간 미기재"}, {"date": "2026-12-27", "venue": "KSPO DOME", "title": "2026 THE BOYZ CONCERT : ZENERATION III", "start": "16:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-27", "venue": "티켓링크 라이브 아레나", "title": "2026 CRUSH CONCERT [CRUSH H♥UR]", "start": "17:00", "dur": 120, "dur_note": ""}, {"date": "2026-12-31", "venue": "KSPO DOME", "title": "2026 성시경 연말 콘서트 〈성시경〉", "start": "21:00", "dur": 120, "dur_note": ""}];
+const TRANSIT = {"stations": [{"name": "올림픽공원역 (5·9호선)", "name_en": "Olympic Park Stn. (Line 5·9)", "info": "3·4번 출구 · 공원 동1문 쪽(버스 3214·3220·3319·3412·3413 등 정류장)", "info_en": "Exit 3·4 · Gate East 1 side (bus stops for 3214, 3220, 3319, 3412, 3413 …)"}, {"name": "몽촌토성역 (8호선)", "name_en": "Mongchontoseong Stn. (Line 8)", "info": "1번 출구 · 평화의문(남4문) 쪽", "info_en": "Exit 1 · World Peace Gate (South 4) side"}, {"name": "한성백제역 (9호선)", "name_en": "Hanseong Baekje Stn. (Line 9)", "info": "2번 출구 · 평화의문(남4문)·남2문 쪽", "info_en": "Exit 2 · World Peace Gate / South 2 side"}, {"name": "막차 시각", "name_en": "Last trains", "info": "시제품은 공식 시간표 링크로 안내: <a href=\"https://www.seoulmetro.co.kr/kr/cyberStation.do\" target=\"_blank\" rel=\"noopener\">서울교통공사(5·8호선)</a> · <a href=\"https://www.metro9.co.kr/\" target=\"_blank\" rel=\"noopener\">서울시메트로9호선</a>. 운영 단계에서 서울시 지하철 역별 열차 시간표 API로 공연 종료 시각 뒤 막차까지 남은 시간을 자동 표시", "info_en": "Prototype links to official timetables: <a href=\"https://www.seoulmetro.co.kr/en/cyberStation.do\" target=\"_blank\" rel=\"noopener\">Seoul Metro (Line 5·8)</a> · <a href=\"https://www.metro9.co.kr/\" target=\"_blank\" rel=\"noopener\">Seoul Metro Line 9</a>. In operation, the Seoul subway timetable API will show time left until the last train"}], "note": "출처: 올림픽공원 누리집 '오시는 길'. 주최도 공연·행사 때 대중교통 이용을 권장합니다. 버스는 동1문(3214·3220·3319·3412·3413 등), 남2문(3412·3413·30-5·35 등) 정류장을 이용할 수 있습니다.", "note_en": "Source: Olympic Park 'Directions' page. The operator recommends public transport on show days. Buses stop at Gate East 1 (3214, 3220, 3319, 3412, 3413 …) and South 2 (3412, 3413, 30-5, 35 …).", "sources": [["올림픽공원 누리집 '오시는 길'(지하철역·출구·버스)", "Olympic Park 'Directions' (stations, exits, buses)", "④ 대중교통 귀가 안내", "④ Going home by public transport"]]};
+let LANG = 'ko';
+
+const T = {
+ ko:{title:'공연 끝, 언제 나갈까',subtitle:'올림픽공원 공연 관객을 위한 공연 후 출차 시간 안내 · 시제품(2024년 7월 실제 입출차 기록 기반)',
+  s1:'① 내 공연 고르기',s2:'② KSPO DOME 공연 밤, 출차는 이렇게 몰립니다',
+  s2d:'2024년 7월 KSPO DOME 저녁 공연 7회. 가로축 0분 = 출차 몰림이 시작된 10분(공연 종료 후 관객이 주차장에 닿는 때). 세로축 = 10분 동안 출차한 차량 대수(동2·남2·북2문 합계).',
+  s3:'③ 지난 공연 밤 실제 기록 보기',s4:'④ 기다리기 싫다면: 대중교통 귀가',s5:'데이터 출처',
+  lgAvg:'7회 평균',lgRange:'7회 최소~최대',lgNight:'그날 밤 10분당 출차',lgBase:'공연 없는 평일 22일 평균',
+  start:'공연 시작',end:'예정 종료',surge:'출차 몰림 시작',peak:'가장 붐빔',calm:'이후 출차 권장',
+  a1:'바로 나가면 몰림 한가운데입니다. 과거 KSPO DOME 공연 밤 몰림 시작 10~20분 뒤 10분에 평균 {p}대가 한꺼번에 빠져나갔습니다.',
+  a2:'<b>{t} 이후</b>에 출발하면 10분당 출차가 평균 {c}대로 정점의 약 {r}% 수준입니다. 기다리는 동안 공원 산책·편의시설을 이용하세요.',
+  a3:'꼭 빨리 가야 한다면 차를 두고 오는 편이 낫습니다. 아래 ④의 가까운 역과 막차 시각을 확인하세요.',
+  small:'{v}은(는) KSPO DOME보다 작아 몰림도 작습니다(2024년 7월 기록: {x}). 아래 시각은 KSPO DOME 기준이므로 실제로는 더 빨리 풀릴 수 있습니다.',
+  durNote:'공연 시간이 공지되지 않아 120분으로 가정했습니다.',
+  method:'계산 방법: 예정 종료 = 시작 + 공연 시간(주최 공연정보). 몰림 시작 = 예정 종료 + {lag}분(2024년 7월 KSPO DOME 4회 관측값 {lags}분의 가운데값, 앙코르·퇴장·주차장까지 걷는 시간 포함). 정점·권장 시각은 ② 평균 곡선에서 계산. 운영 단계에서는 실시간 주차현황 API로 보정합니다.',
+  thDate:'날짜',thShow:'공연(장소·시작)',thSurge:'몰림 구간',thPeak:'정점(10분)',thBase:'평소 같은 시각',thExtra:'평소보다 더 나간 차',
+  cars:'대',min:'분',srcName:'데이터',srcUse:'쓰임',
+  foot:'시제품 · 2024년 7월 기록은 공공데이터포털 파일데이터 스냅샷입니다. 실시간 정보가 아니며 실제 상황과 다를 수 있습니다. 운영 단계에서는 오픈API(실시간 주차현황·입출차·공연정보)로 자동 갱신합니다.'},
+ en:{title:'Show Over: When Should I Drive Out?',subtitle:'Post-show parking exit guide for Olympic Park concert-goers · Prototype (based on real entry/exit records, July 2024)',
+  s1:'① Pick your show',s2:'② How exits pile up after a KSPO DOME show',
+  s2d:'7 evening shows at KSPO DOME, July 2024. 0 min = the 10-minute slot when the exit rush began (fans reaching the car park). Y-axis = cars leaving per 10 minutes (East 2, South 2, North 2 gates combined).',
+  s3:'③ Real records from past show nights',s4:'④ No waiting: go home by subway',s5:'Data sources',
+  lgAvg:'Average of 7 nights',lgRange:'Min–max of 7 nights',lgNight:'Cars leaving per 10 min that night',lgBase:'Average of 22 weekdays without shows',
+  start:'Show starts',end:'Scheduled end',surge:'Exit rush begins',peak:'Busiest',calm:'Leave after',
+  a1:'Leaving right away puts you in the middle of the rush. On past KSPO DOME nights, an average of {p} cars left in a single 10-minute slot, 10–20 minutes after the rush began.',
+  a2:'Leave <b>after {t}</b>: exits drop to about {c} cars per 10 min, around {r}% of the peak. Take a walk in the park while you wait.',
+  a3:'If you must hurry, consider leaving the car at home. See ④ for the nearest stations and last trains.',
+  small:'{v} is smaller than KSPO DOME, so the rush is smaller (July 2024: {x}). Times below are based on KSPO DOME and may clear sooner.',
+  durNote:'Running time not announced; 120 minutes assumed.',
+  method:'Method: scheduled end = start + running time (official show info). Rush begins = scheduled end + {lag} min (median of 4 KSPO DOME observations in July 2024: {lags} min, incl. encore, exiting and walking to the car). Peak and recommended time come from the average curve in ②. In operation, the live parking API will correct these.',
+  thDate:'Date',thShow:'Show (venue, start)',thSurge:'Rush window',thPeak:'Peak (10 min)',thBase:'Usual at same time',thExtra:'Extra cars vs usual',
+  cars:' cars',min:' min',srcName:'Dataset',srcUse:'Used for',
+  foot:'Prototype · July 2024 records are file snapshots from data.go.kr. Not real-time; actual conditions may differ. In operation, open APIs (live parking, entry/exit, show info) will refresh the data automatically.'}
+};
+const VEN_EN={'KSPO DOME':'KSPO DOME','티켓링크 라이브 아레나':'Ticketlink Live Arena','올림픽홀':'Olympic Hall','우리금융아트홀':'Woori Financial Art Hall'};
+const DOW_EN={'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun'};
+const f=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const toMin=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const ven=v=>LANG==='en'?(VEN_EN[v]||v):v;
+
+// 관측값에서 지연·곡선 지표 계산
+const dome=DATA.nights.filter(n=>n.main.venue==='KSPO DOME');
+const lags=dome.filter(n=>n.sched_end).map(n=>toMin(n.surge_start)-toMin(n.sched_end)).sort((a,b)=>a-b);
+const LAG=lags.length%2?lags[(lags.length-1)/2]:(lags[lags.length/2-1]+lags[lags.length/2])/2;
+const C=DATA.dome_curve;
+const peakPt=C.reduce((a,b)=>b.mean>a.mean?b:a);
+const calmPt=C.find(c=>c.offset_min>peakPt.offset_min && c.mean<=peakPt.mean/2);
+
+function dowOf(d){return '일월화수목금토'[new Date(d+'T00:00:00').getDay()]}
+
+function renderPick(){
+  const sel=document.getElementById('show');
+  const v=sel.value; sel.innerHTML='';
+  UPCOMING.forEach((u,i)=>{const o=document.createElement('option');o.value=i;
+    const dw=dowOf(u.date);
+    o.textContent=`${u.date.slice(5).replace('-','/')}(${LANG==='en'?DOW_EN[dw]:dw}) ${u.start} · ${ven(u.venue)} · ${u.title}`;sel.appendChild(o)});
+  if(v) sel.value=v;
+  const u=UPCOMING[+sel.value||0];
+  const t=T[LANG];
+  const st=toMin(u.start), dur=u.dur||120, end=st+dur, surge=end+LAG, peak=surge+peakPt.offset_min, calm=surge+calmPt.offset_min;
+  document.getElementById('tl').innerHTML=
+   `<div><small>${t.start}</small><b>${u.start}</b></div>`+
+   `<div><small>${t.end}</small><b>${hm(end)}</b></div>`+
+   `<div class="peak"><small>${t.peak}</small><b>${hm(peak)}</b></div>`+
+   `<div class="go"><small>${t.calm}</small><b>${hm(calm)}</b></div>`;
+  let pre='';
+  if(u.venue!=='KSPO DOME'){
+    const ex=DATA.nights.filter(n=>n.main.venue===u.venue).map(n=>`${n.date.slice(5)} ${n.peak_count}${t.cars}`).join(', ')||'-';
+    pre=`<div class="a3">${f(t.small,{v:ven(u.venue),x:ex})}</div>`;
+  }
+  document.getElementById('advice').innerHTML=pre+
+   `<div class="a1">${f(t.a1,{p:Math.round(peakPt.mean)})}</div>`+
+   `<div class="a2">${f(t.a2,{t:hm(calm),c:Math.round(calmPt.mean),r:Math.round(calmPt.mean/peakPt.mean*100)})}</div>`+
+   `<div class="a3">${t.a3}</div>`;
+  document.getElementById('method').textContent=(u.dur?'':t.durNote+' ')+f(t.method,{lag:LAG,lags:lags.join(', ')});
+}
+
+function axes(svg,xmin,xmax,ymax,xfmt,xstep){
+  const W=640,H=230,L=40,R=10,Tp=10,B=28;
+  const X=v=>L+(v-xmin)/(xmax-xmin)*(W-L-R), Y=v=>H-B-v/ymax*(H-Tp-B);
+  let g='';
+  for(let y=0;y<=ymax;y+=50){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#eef0f3"/><text x="${L-6}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#5b6675">${y}</text>`}
+  for(let x=xmin;x<=xmax;x+=xstep){g+=`<text x="${X(x)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#5b6675">${xfmt(x)}</text>`}
+  return {g,X,Y};
+}
+function path(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('')}
+
+function renderCurve(){
+  const {g,X,Y}=axes(null,-30,120,300,v=>(v>0?'+':'')+v+(LANG==='en'?'m':'분'),30);
+  const band=C.map(c=>[X(c.offset_min),Y(c.max)]).concat(C.slice().reverse().map(c=>[X(c.offset_min),Y(c.min)]));
+  const s=`${g}<path d="${path(band)}Z" fill="#f6c48f" opacity=".35"/>
+   <path d="${path(C.map(c=>[X(c.offset_min),Y(c.mean)]))}" fill="none" stroke="#f08c00" stroke-width="3"/>
+   <line x1="${X(calmPt.offset_min)}" x2="${X(calmPt.offset_min)}" y1="10" y2="202" stroke="#2b8a3e" stroke-dasharray="4 3"/>
+   <text x="${X(calmPt.offset_min)+4}" y="22" font-size="11" fill="#2b8a3e">${LANG==='en'?'below half of peak':'정점의 절반 아래'} (+${calmPt.offset_min}${LANG==='en'?'m':'분'})</text>
+   <circle cx="${X(peakPt.offset_min)}" cy="${Y(peakPt.mean)}" r="4" fill="#c92a2a"/>
+   <text x="${X(peakPt.offset_min)+6}" y="${Y(peakPt.mean)-6}" font-size="11" fill="#c92a2a">${Math.round(peakPt.mean)}${T[LANG].cars}</text>`;
+  document.getElementById('curve').innerHTML=s;
+}
+
+function renderPast(){
+  const sel=document.getElementById('past'); const v=sel.value; sel.innerHTML='';
+  const t=T[LANG];
+  DATA.nights.forEach((n,i)=>{const o=document.createElement('option');o.value=i;
+    o.textContent=`${n.date}(${LANG==='en'?DOW_EN[n.dow]:n.dow}) ${ven(n.main.venue)} ${n.main.start} · ${n.main.title}`;sel.appendChild(o)});
+  sel.value=v||String(DATA.nights.findIndex(n=>n.date==='2024-07-20'));
+  const n=DATA.nights[+sel.value];
+  const x0=17*60;
+  const {g,X,Y}=axes(null,x0,24*60,300,v=>hm(v),60);
+  const S=n.series.map((c,i)=>[X(x0+i*10),Y(c)]), Bs=n.base.map((c,i)=>[X(x0+i*10),Y(c)]);
+  document.getElementById('night').innerHTML=`${g}
+   <rect x="${X(toMin(n.surge_start))}" y="10" width="${X(toMin(n.surge_end))-X(toMin(n.surge_start))}" height="192" fill="#fff1f0"/>
+   <path d="${path(Bs)}" fill="none" stroke="#98a2b3" stroke-width="2" stroke-dasharray="5 3"/>
+   <path d="${path(S)}" fill="none" stroke="#0b3d91" stroke-width="2.5"/>`;
+  let h=`<tr><th>${t.thDate}</th><th>${t.thShow}</th><th>${t.thSurge}</th><th class="num">${t.thPeak}</th><th class="num">${t.thBase}</th><th class="num">${t.thExtra}</th></tr>`;
+  DATA.nights.forEach(m=>{h+=`<tr${m===n?' style="background:#f3f7ff"':''}><td>${m.date.slice(5)}(${LANG==='en'?DOW_EN[m.dow]:m.dow})</td><td>${ven(m.main.venue)} ${m.main.start}</td><td>${m.surge_start}~${m.surge_end}</td><td class="num">${m.peak_count}</td><td class="num">${Math.round(m.base_at_peak)}</td><td class="num">${m.surge_extra_cars}</td></tr>`});
+  document.getElementById('pastTable').innerHTML=h;
+}
+
+function renderTransit(){
+  document.getElementById('transit').innerHTML=TRANSIT.stations.map(s=>`<div><b>${LANG==='en'?s.name_en:s.name}</b><br>${LANG==='en'?s.info_en:s.info}</div>`).join('');
+  document.getElementById('transitNote').textContent=LANG==='en'?TRANSIT.note_en:TRANSIT.note;
+}
+
+function renderSrc(){
+  const t=T[LANG];
+  const rows=[
+   ['한국체육산업개발_올림픽공원 입출차 정보(15138735, 2024-07 파일)','Olympic Park parking entry/exit records (15138735, July 2024)','출차 곡선·정점·몰림 구간 계산','Exit curves, peaks, rush windows'],
+   ['한국체육산업개발_올림픽공원 공연정보(3037877 / 누리집 공연 일정)','Olympic Park show schedule (3037877 / official site)','공연일 맞추기, 다가오는 공연 목록','Matching show nights, upcoming shows'],
+   ['한국체육산업개발_영문 공연정보(15149169)','English show info (15149169)','영문 화면 공연명','Show names in English view'],
+   ['한국체육산업개발_실시간 주차현황(15168686)·주차장 혼잡도(15164156)','Live parking status (15168686), car park congestion (15164156)','운영 단계: 실시간 보정·주차장 구역 안내','In operation: live correction, car park zones'],
+   ['한국체육산업개발_차량입출차·공연·날씨 연계 데이터(15164822)','Linked parking/show/weather data (15164822)','운영 단계: 2025년 전체로 학습 기간 확대','In operation: extend to all of 2025'],
+  ].concat(TRANSIT.sources||[]);
+  document.getElementById('src').innerHTML=`<tr><th>${t.srcName}</th><th>${t.srcUse}</th></tr>`+rows.map(r=>`<tr><td>${LANG==='en'?r[1]:r[0]}</td><td>${LANG==='en'?r[3]:r[2]}</td></tr>`).join('');
+}
+
+function render(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[LANG][e.dataset.i]);
+  document.getElementById('foot').textContent=T[LANG].foot;
+  document.getElementById('ko').classList.toggle('on',LANG==='ko');
+  document.getElementById('en').classList.toggle('on',LANG==='en');
+  renderPick();renderCurve();renderPast();renderTransit();renderSrc();
+}
+document.getElementById('show').onchange=renderPick;
+document.getElementById('past').onchange=renderPast;
+document.getElementById('ko').onclick=()=>{LANG='ko';render()};
+document.getElementById('en').onclick=()=>{LANG='en';render()};
+render();
+</script>
+</body>
+</html>
