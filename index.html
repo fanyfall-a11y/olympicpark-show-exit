@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.55}
 header{background:var(--brand);color:#fff;padding:18px 16px 14px}
-header .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 header h1{margin:0;font-size:22px;letter-spacing:-.3px}
 header p{margin:4px 0 0;font-size:13px;opacity:.85}
 .lang{display:flex;gap:4px}
@@ -21,7 +21,10 @@ main{padding:16px}
 .card h2{margin:0 0 10px;font-size:17px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 select,input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
-select{min-width:0;flex:1 1 260px}
+select{width:100%;min-width:0;flex:1 1 100%;text-overflow:ellipsis}
+.tblwrap{overflow-x:auto}
+main,section,.card{min-width:0}
+html,body{overflow-x:hidden}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#eef2f8;color:var(--brand);margin-right:4px}
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .tl div{border-radius:10px;padding:10px;background:#f3f5f8;text-align:center}
@@ -77,7 +80,7 @@ footer a{color:var(--muted)}
   <div class="row"><select id="past"></select></div>
   <svg id="night" viewBox="0 0 640 230" role="img"></svg>
   <div class="legend"><span><i style="background:var(--brand)"></i><span data-i="lgNight"></span></span><span><i style="background:var(--base)"></i><span data-i="lgBase"></span></span></div>
-  <table id="pastTable" style="margin-top:10px"></table>
+  <div class="tblwrap"><table id="pastTable" style="margin-top:10px"></table></div>
 </section>
 
 <section class="card">
@@ -88,7 +91,7 @@ footer a{color:var(--muted)}
 
 <section class="card">
   <h2 data-i="s5"></h2>
-  <table id="src"></table>
+  <div class="tblwrap"><table id="src"></table></div>
 </section>
 </main>
 <footer class="wrap" id="foot"></footer>
